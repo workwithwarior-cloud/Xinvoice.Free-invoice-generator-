@@ -7,13 +7,13 @@
   <meta name="description" content="Create clean, printable PDF invoices in seconds for Freelancers, Local Shops, and Tutors. Start free or unlock Pro Creator and Business Studio plans." />
   <meta name="keywords" content="invoice generator, free bill maker, freelancer invoice template, shop bill generator, tutor fee receipt, online invoice maker India" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://xinvoice.example.com/" />
+  <link rel="canonical" href="https://workwithwarior-cloud.github.io/Xinvoice.Free-invoice-generator-/" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Xinvoice — Multi-Niche Invoice Generator" />
   <meta property="og:description" content="Fast, clean invoices for Freelancers, Local Shops, and Tutors with live A4 preview, saved bills, and flexible plans." />
-  <meta property="og:url" content="https://xinvoice.example.com/" />
+  <meta property="og:url" content="https://workwithwarior-cloud.github.io/Xinvoice.Free-invoice-generator-/" />
 
   <!-- Structured Data (SoftwareApplication) -->
   <script type="application/ld+json">
@@ -1370,7 +1370,7 @@
         <button class="btn-ghost" style="padding:4px 8px; font-size:18px;" onclick="closeModal('ownerLoginModal')">×</button>
       </div>
       <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:14px;">
-        Enter your Owner PIN to open Analytics, manage receiving UPI/FamApp accounts, and review UTR claims. (Default PIN: <span class="mono">1234</span>)
+        Enter your Owner PIN to open Analytics, manage receiving UPI/FamApp accounts, and review UTR claims.
       </p>
       <div class="field">
         <label>Owner PIN</label>
@@ -1504,7 +1504,7 @@
         activePlan: 'starter', // starter | pro | business
         brandLogoDataUrl: '',
         ownerLoggedIn: false,
-        ownerPin: '1234',
+        ownerPin: '13Nikhilyaar',
         activeAccountId: 'acct-fam',
         receivingAccounts: [
           { id: 'acct-fam', label: 'FamApp Wallet', handle: 'xinvoice@fam' }
@@ -1566,7 +1566,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
-        return { ...getDefaultState(), ...parsed };
+        const merged = { ...getDefaultState(), ...parsed };
+        if (!merged.ownerPin) merged.ownerPin = '13Nikhilyaar';
+        return merged;
       } catch (e) {
         return getDefaultState();
       }
@@ -2018,6 +2020,20 @@
 
     function submitOwnerPin() {
       const pin = document.getElementById('ownerPinInput').value.trim();
+      if (!state.ownerPin) {
+        if (pin.length < 4) {
+          showToast('Set a new Owner PIN of at least 4 characters.');
+          return;
+        }
+        state.ownerPin = pin;
+        state.ownerLoggedIn = true;
+        persistState();
+        closeModal('ownerLoginModal');
+        syncOwnerNavVisibility();
+        navigateTo('admin');
+        showToast('New Owner PIN set and Console unlocked.');
+        return;
+      }
       if (pin === state.ownerPin) {
         state.ownerLoggedIn = true;
         persistState();
