@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xinvoice — Multi-Niche Invoice Generator for Freelancers, Shops &amp; Tutors</title>
+  <meta name="description" content="Create clean, printable PDF invoices in seconds for Freelancers, Local Shops, and Tutors. Start free or unlock Pro Creator and Business Studio plans." />
+  <meta name="keywords" content="invoice generator, free bill maker, freelancer invoice template, shop bill generator, tutor fee receipt, online invoice maker India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://xinvoice.example.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Xinvoice — Multi-Niche Invoice Generator" />
+  <meta property="og:description" content="Fast, clean invoices for Freelancers, Local Shops, and Tutors with live A4 preview, saved bills, and flexible plans." />
+  <meta property="og:url" content="https://xinvoice.example.com/" />
+
+  <!-- Structured Data (SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Xinvoice",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "name": "Starter" },
+      { "@type": "Offer", "price": "149", "priceCurrency": "INR", "name": "Pro Creator" },
+      { "@type": "Offer", "price": "399", "priceCurrency": "INR", "name": "Business Studio" }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --accent-emerald: #0F5132;
+      --accent-emerald-hover: #0B3E26;
+      --accent-emerald-soft: #E8F3ED;
+      --accent-terracotta: #C2410C;
+      --accent-terracotta-soft: #FFF1EB;
+      --border-hairline: #E4E2DC;
+      --border-strong: #D4D0C5;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --shadow-lg: 0 20px 44px rgba(24, 24, 27, 0.10);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 860px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: 'Instrument Serif', serif;
+      font-size: 21px;
+      font-style: italic;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .plan-pill.pro {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border-color: rgba(15, 81, 50, 0.22);
+    }
+
+    .plan-pill.business {
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      border-color: rgba(194, 65, 12, 0.22);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+
+    .nav-btn.active {
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-emerald-hover);
+    }
+
+    .btn-terracotta {
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-terracotta:hover {
+      filter: brightness(0.94);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+    }
+
+    .bottom-nav.has-admin {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media (min-width: 860px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .bottom-btn.active {
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-pad {
+      padding: 24px;
+    }
+
+    /* Home Page */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 12px 0 36px;
+    }
+
+    @media (min-width: 920px) {
+      .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 24px 0 44px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-emerald);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .niche-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 680px) {
+      .niche-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .niche-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .niche-card:hover {
+      border-color: var(--accent-emerald);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .niche-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-terracotta);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .niche-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .niche-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .niche-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+    }
+
+    /* Studio Layout */
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .niche-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .niche-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .niche-tab.active {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-view-toggle {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 980px) {
+      .mobile-view-toggle {
+        display: none;
+      }
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .studio-grid {
+        grid-template-columns: 1fr 1.05fr;
+      }
+    }
+
+    .studio-pane.hidden-mobile {
+      display: none;
+    }
+
+    @media (min-width: 980px) {
+      .studio-pane.hidden-mobile {
+        display: block;
+      }
+    }
+
+    /* Form Controls */
+    .form-section {
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .form-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .form-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: 2px solid rgba(15, 81, 50, 0.22);
+      border-color: var(--accent-emerald);
+    }
+
+    .item-row {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-nums {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    /* Live Invoice Paper Preview */
+    .invoice-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .inv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink-primary);
+      margin-bottom: 20px;
+    }
+
+    .inv-logo-img {
+      max-height: 44px;
+      max-width: 140px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .inv-logo-img.visible {
+      display: block;
+    }
+
+    .inv-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+
+    .inv-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .inv-table th.num,
+    .inv-table td.num {
+      text-align: right;
+    }
+
+    .inv-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .inv-totals {
+      margin-left: auto;
+      max-width: 280px;
+      font-size: 14px;
+    }
+
+    .inv-total-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+    }
+
+    .inv-grand {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 2px solid var(--ink-primary);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .inv-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .watermark-bar {
+      margin-top: 16px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent-emerald);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .popular-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .price-amt {
+      font-size: 34px;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .price-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Admin / Analytics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .account-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      background: var(--bg-paper);
+    }
+
+    .account-item.active-acct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .badge-active {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 24, 27, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .qr-box {
+      width: 148px;
+      height: 148px;
+      margin: 12px auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      z-index: 80;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Print Rules */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .topbar,
+      .bottom-nav,
+      .studio-header,
+      .mobile-view-toggle,
+      #editorPane,
+      .toast,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .studio-grid {
+        display: block;
+      }
+      .studio-pane.hidden-mobile {
+        display: block !important;
+      }
+      .invoice-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-mark">X</div>
+        <span class="brand-name">Xinvoice</span>
+        <span id="headerPlanPill" class="plan-pill">Starter · ₹0</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-nav="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" data-nav="studio" onclick="navigateTo('studio')">Invoice Studio</button>
+        <button class="nav-btn" data-nav="history" onclick="navigateTo('history')">Saved Bills</button>
+        <button class="nav-btn" data-nav="pricing" onclick="navigateTo('pricing')">Pricing</button>
+        <button class="nav-btn" id="desktopAdminNav" data-nav="admin" style="display:none;" onclick="navigateTo('admin')">Analytics</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="ownerAuthBtn" class="btn btn-secondary btn-sm" onclick="handleOwnerAuthClick()">Owner Login</button>
+        <button class="btn btn-primary btn-sm" onclick="openStudioWithNiche(state.currentNiche)">Create Bill</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Multi-Niche Billing Workspace</span>
+          <h1>Clean invoices for <em>real work</em>, ready in seconds.</h1>
+          <p class="hero-sub">
+            Switch effortlessly between Freelancer milestones, Local Shop bills, and Tutor fee receipts. Edit on the left, preview live on A4 paper, save bills locally, and export clean PDFs.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary" onclick="openStudioWithNiche('freelancer')">Start Freelancer Bill</button>
+            <button class="btn btn-secondary" onclick="navigateTo('pricing')">View Plans</button>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-secondary); margin-bottom:10px;">
+            Quick Snapshot
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-hairline);">
+            <span style="color:var(--ink-secondary); font-size:14px;">Saved Bills in Browser</span>
+            <strong class="mono" id="homeSavedCount">0</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-hairline);">
+            <span style="color:var(--ink-secondary); font-size:14px;">Active Plan Tier</span>
+            <strong id="homePlanLabel">Starter (Free)</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0;">
+            <span style="color:var(--ink-secondary); font-size:14px;">Supported Modes</span>
+            <strong>3 Workflows</strong>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:20px; font-weight:700; margin-bottom:4px;">Choose a workflow to start</h2>
+      <p style="font-size:14px; color:var(--ink-secondary);">Labels, line items, and sample details adapt automatically to your work.</p>
+
+      <div class="niche-grid">
+        <div class="niche-card" onclick="openStudioWithNiche('freelancer')">
+          <span class="niche-tag">Services &amp; Retainers</span>
+          <h3>Freelancer &amp; Agency</h3>
+          <p>Bill clients by project deliverables, milestones, or design/dev sprints with clear payment terms.</p>
+          <span class="niche-link">Open Freelancer Studio →</span>
+        </div>
+
+        <div class="niche-card" onclick="openStudioWithNiche('shop')">
+          <span class="niche-tag">Retail &amp; Counter</span>
+          <h3>Local Shop &amp; Store</h3>
+          <p>Itemized product bills with quantity, unit rate, discount, and optional tax calculation.</p>
+          <span class="niche-link">Open Shop Studio →</span>
+        </div>
+
+        <div class="niche-card" onclick="openStudioWithNiche('tutor')">
+          <span class="niche-tag">Classes &amp; Coaching</span>
+          <h3>Tutor &amp; Coaching</h3>
+          <p>Monthly fee receipts with student details, batch/subject info, and due dates.</p>
+          <span class="niche-link">Open Tutor Studio →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: INVOICE STUDIO -->
+    <section id="page-studio" class="page">
+      <div class="studio-header">
+        <div>
+          <h1 style="font-size:24px; font-weight:700; letter-spacing:-0.02em;">Invoice Studio</h1>
+          <p style="font-size:13.5px; color:var(--ink-secondary);">Live calculations and print-ready A4 layout.</p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="niche-switcher" role="tablist" aria-label="Invoice Category">
+            <button class="niche-tab active" data-niche="freelancer" onclick="switchNiche('freelancer')">Freelancer</button>
+            <button class="niche-tab" data-niche="shop" onclick="switchNiche('shop')">Local Shop</button>
+            <button class="niche-tab" data-niche="tutor" onclick="switchNiche('tutor')">Tutor</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="saveCurrentInvoice()">Save Bill</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="mobile-view-toggle">
+        <button id="mobileEditBtn" class="btn btn-primary btn-sm" style="flex:1;" onclick="setMobileStudioPane('edit')">Edit Details</button>
+        <button id="mobilePreviewBtn" class="btn btn-secondary btn-sm" style="flex:1;" onclick="setMobileStudioPane('preview')">Live Preview</button>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Editor Pane -->
+        <div id="editorPane" class="studio-pane card card-pad">
+          <div class="form-section">
+            <div class="form-section-title">Your Business / Sender</div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label id="lblSenderName">Business / Creator Name</label>
+                <input id="inpSenderName" type="text" oninput="syncFromForm()" />
+              </div>
+              <div class="field">
+                <label>Phone / Email</label>
+                <input id="inpSenderContact" type="text" oninput="syncFromForm()" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Address / City</label>
+              <input id="inpSenderAddress" type="text" oninput="syncFromForm()" />
+            </div>
+
+            <div class="field" style="margin-top:8px;">
+              <label>Brand Logo (Business Studio Tier)</label>
+              <input id="inpLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+              <small id="logoTierHint" style="color:var(--ink-muted); font-size:11.5px;">
+                Logo upload unlocks on Business Studio (or test via Pricing modal).
+              </small>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title" id="secRecipientTitle">Client Details</div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label id="lblRecipientName">Client Name</label>
+                <input id="inpRecipientName" type="text" oninput="syncFromForm()" />
+              </div>
+              <div class="field">
+                <label id="lblRecipientMeta">Client Email / Phone</label>
+                <input id="inpRecipientMeta" type="text" oninput="syncFromForm()" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Invoice #</label>
+                <input id="inpInvoiceNo" type="text" oninput="syncFromForm()" />
+              </div>
+              <div class="field">
+                <label>Invoice Date</label>
+                <input id="inpInvoiceDate" type="date" oninput="syncFromForm()" />
+              </div>
+            </div>
+            <div class="field">
+              <label id="lblReference">Project / Reference</label>
+              <input id="inpReference" type="text" oninput="syncFromForm()" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="form-section-title" style="margin-bottom:0;" id="secItemsTitle">Deliverables / Line Items</div>
+              <button class="btn btn-secondary btn-sm" type="button" onclick="addLineItem()">+ Add Row</button>
+            </div>
+            <div id="itemsEditorList"></div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Tax, Discount &amp; Payment Note</div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Discount (₹)</label>
+                <input id="inpDiscount" type="number" min="0" step="1" oninput="syncFromForm()" />
+              </div>
+              <div class="field">
+                <label>Tax / GST (%)</label>
+                <input id="inpTaxRate" type="number" min="0" max="100" step="0.5" oninput="syncFromForm()" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Payment Note / UPI / Bank Details</label>
+              <textarea id="inpNotes" rows="2" oninput="syncFromForm()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview Pane -->
+        <div id="previewPane" class="studio-pane hidden-mobile">
+          <div class="invoice-sheet" id="invoicePaper">
+            <div class="inv-top">
+              <div>
+                <img id="prevLogo" class="inv-logo-img" alt="Brand Logo" />
+                <div style="font-size:20px; font-weight:700;" id="prevSenderName">Studio North</div>
+                <div style="font-size:12.5px; color:var(--ink-secondary);" id="prevSenderContact">hello@studionorth.in</div>
+                <div style="font-size:12.5px; color:var(--ink-secondary);" id="prevSenderAddress">Chandigarh / Zirakpur</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-emerald);" id="prevDocType">INVOICE</div>
+                <div class="mono" style="font-size:15px; font-weight:600; margin-top:2px;" id="prevInvoiceNo">INV-1042</div>
+                <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;" id="prevInvoiceDate">2026-12-15</div>
+              </div>
+            </div>
+
+            <div class="inv-meta-grid">
+              <div>
+                <div style="font-size:11px; text-transform:uppercase; color:var(--ink-muted); font-weight:700; margin-bottom:3px;" id="prevBilledToLabel">Billed To</div>
+                <div style="font-weight:700;" id="prevRecipientName">Rohan Verma</div>
+                <div style="font-size:12.5px; color:var(--ink-secondary);" id="prevRecipientMeta">rohan@vermaconsulting.in</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--ink-muted); font-weight:700; margin-bottom:3px;" id="prevRefLabel">Project / Scope</div>
+                <div style="font-weight:600;" id="prevReference">Brand Identity &amp; Landing Page</div>
+              </div>
+            </div>
+
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th id="thDesc">Description</th>
+                  <th class="num" id="thQty">Qty</th>
+                  <th class="num" id="thRate">Rate (₹)</th>
+                  <th class="num">Amount (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody"></tbody>
+            </table>
+
+            <div class="inv-totals">
+              <div class="inv-total-line">
+                <span style="color:var(--ink-secondary);">Subtotal</span>
+                <span class="mono" id="prevSubtotal">₹0.00</span>
+              </div>
+              <div class="inv-total-line">
+                <span style="color:var(--ink-secondary);">Discount</span>
+                <span class="mono" id="prevDiscount">-₹0.00</span>
+              </div>
+              <div class="inv-total-line">
+                <span style="color:var(--ink-secondary);" id="prevTaxLabel">Tax (0%)</span>
+                <span class="mono" id="prevTaxAmount">₹0.00</span>
+              </div>
+              <div class="inv-grand">
+                <span>Total Due</span>
+                <span class="mono" id="prevGrandTotal">₹0.00</span>
+              </div>
+            </div>
+
+            <div class="inv-footer" id="prevNotes">Pay via UPI or bank transfer within 7 days.</div>
+
+            <div id="freeWatermarkBar" class="watermark-bar">
+              <span>Generated with <strong>Xinvoice</strong> Starter (Free)</span>
+              <button class="btn-ghost no-print" style="font-size:11.5px; padding:3px 8px; cursor:pointer;" onclick="navigateTo('pricing')">Remove Watermark</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SAVED BILLS -->
+    <section id="page-history" class="page">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+        <div>
+          <h1 style="font-size:24px; font-weight:700; letter-spacing:-0.02em;">Saved Bills</h1>
+          <p style="font-size:13.5px; color:var(--ink-secondary);">Stored in this browser via localStorage for quick reopening or reprinting.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openStudioWithNiche(state.currentNiche)">+ New Bill</button>
+      </div>
+
+      <div id="savedBillsContainer" class="card card-pad"></div>
+    </section>
+
+    <!-- PAGE 4: PRICING -->
+    <section id="page-pricing" class="page">
+      <div style="max-width:640px;">
+        <span class="eyebrow">Simple Plans</span>
+        <h1 style="font-size:32px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px;">Start free, upgrade when you want clean branding.</h1>
+        <p style="font-size:14.5px; color:var(--ink-secondary);">
+          Test tiers directly or open checkout to pay via UPI / FamApp and submit a UTR reference.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink-secondary);">STARTER</div>
+            <div class="price-amt mono">₹0 <span style="font-size:13px; font-weight:500; color:var(--ink-muted);">/ forever</span></div>
+            <p style="font-size:13px; color:var(--ink-secondary);">All 3 workflows, live A4 preview, local saved bills, and PDF print.</p>
+            <ul class="price-list">
+              <li>✓ Freelancer, Local Shop &amp; Tutor modes</li>
+              <li>✓ Instant print / PDF export</li>
+              <li>✓ Local browser bill history</li>
+              <li>• Includes Xinvoice footer tag</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" onclick="applySandboxPlan('starter')">Use Starter (Free)</button>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="popular-badge">Most Popular · Under ₹5/day</span>
+            <div style="font-size:13px; font-weight:700; color:var(--accent-emerald);">PRO CREATOR</div>
+            <div class="price-amt mono">₹149 <span style="font-size:13px; font-weight:500; color:var(--ink-muted);">/ month</span></div>
+            <p style="font-size:13px; color:var(--ink-secondary);">Cleaner client-facing bills without the free footer tag.</p>
+            <ul class="price-list">
+              <li>✓ Everything in Starter</li>
+              <li>✓ Removes free footer watermark</li>
+              <li>✓ Faster client &amp; receipt presentation</li>
+              <li>✓ UPI / FamApp checkout support</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="openCheckoutModal('pro', 149, 'Pro Creator')">Upgrade via UPI / FamApp</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--accent-terracotta);">BUSINESS STUDIO</div>
+            <div class="price-amt mono">₹399 <span style="font-size:13px; font-weight:500; color:var(--ink-muted);">/ month</span></div>
+            <p style="font-size:13px; color:var(--ink-secondary);">For shops, studios, and growing teams wanting custom brand logo.</p>
+            <ul class="price-list">
+              <li>✓ Everything in Pro Creator</li>
+              <li>✓ Custom brand logo on invoices</li>
+              <li>✓ Priority studio formatting</li>
+              <li>✓ Ideal for repeat client billing</li>
+            </ul>
+          </div>
+          <button class="btn btn-terracotta" onclick="openCheckoutModal('business', 399, 'Business Studio')">Upgrade via UPI / FamApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: OWNER ANALYTICS & PAYOUTS (UNLOCKED AFTER OWNER LOGIN) -->
+    <section id="page-admin" class="page">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+        <div>
+          <span class="eyebrow">Owner Console</span>
+          <h1 style="font-size:24px; font-weight:700; letter-spacing:-0.02em;">Analytics &amp; Receiving Accounts</h1>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="simulateIncomingClaim()">+ Simulate Test UTR Claim</button>
+          <button class="btn btn-ghost btn-sm" onclick="logoutOwner()">Lock Console</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Approved Revenue</div>
+          <div class="kpi-val mono" id="kpiApprovedRev">₹0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending UTR Claims</div>
+          <div class="kpi-val mono" id="kpiPendingCount">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Saved Bills</div>
+          <div class="kpi-val mono" id="kpiSavedBills">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Receiving ID</div>
+          <div class="kpi-val mono" style="font-size:15px; padding-top:5px;" id="kpiActiveUpi">-</div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Receiving Accounts Manager -->
+        <div class="card card-pad">
+          <h2 style="font-size:17px; font-weight:700; margin-bottom:6px;">Receiving Accounts (FamApp / UPI / Bank)</h2>
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+            Switch which UPI ID or account receives checkout payments. Any account you set active updates the checkout QR and UPI link immediately.
+          </p>
+
+          <div id="receivingAccountsList"></div>
+
+          <form onsubmit="addReceivingAccount(event)" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-hairline);">
+            <div style="font-size:13px; font-weight:700; margin-bottom:10px;">Add New Account</div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Account Label</label>
+                <input id="newAcctLabel" type="text" placeholder="e.g. FamApp Main" required />
+              </div>
+              <div class="field">
+                <label>UPI ID / Payout Handle</label>
+                <input id="newAcctUpi" type="text" placeholder="e.g. name@fam or name@okaxis" required />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Add Receiving Account</button>
+          </form>
+        </div>
+
+        <!-- Payment Claims & Owner PIN -->
+        <div class="card card-pad">
+          <h2 style="font-size:17px; font-weight:700; margin-bottom:6px;">Incoming Payment Claims (UTR Ledger)</h2>
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+            Verify incoming UTRs in your FamApp/UPI app, then approve or reject.
+          </p>
+          <div id="paymentClaimsList"></div>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-hairline);">
+            <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Change Owner PIN</div>
+            <div style="display:flex; gap:8px;">
+              <input id="newOwnerPinInput" type="password" placeholder="New 4+ digit PIN" style="flex:1; padding:8px 12px; border:1px solid var(--border-strong); border-radius:8px;" />
+              <button class="btn btn-secondary btn-sm" type="button" onclick="updateOwnerPin()">Save PIN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Navigation">
+    <button class="bottom-btn active" data-bnav="home" onclick="navigateTo('home')">Home</button>
+    <button class="bottom-btn" data-bnav="studio" onclick="navigateTo('studio')">Studio</button>
+    <button class="bottom-btn" data-bnav="history" onclick="navigateTo('history')">Bills</button>
+    <button class="bottom-btn" data-bnav="pricing" onclick="navigateTo('pricing')">Plans</button>
+    <button class="bottom-btn" id="mobileAdminNav" data-bnav="admin" style="display:none;" onclick="navigateTo('admin')">Analytics</button>
+  </nav>
+
+  <!-- Owner Login Modal -->
+  <div id="ownerLoginModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:18px; font-weight:700;">Owner Login</h3>
+        <button class="btn-ghost" style="padding:4px 8px; font-size:18px;" onclick="closeModal('ownerLoginModal')">×</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:14px;">
+        Enter your Owner PIN to open Analytics, manage receiving UPI/FamApp accounts, and review UTR claims. (Default PIN: <span class="mono">1234</span>)
+      </p>
+      <div class="field">
+        <label>Owner PIN</label>
+        <input id="ownerPinInput" type="password" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') submitOwnerPin()" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('ownerLoginModal')">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="submitOwnerPin()">Unlock Console</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI / FamApp Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:18px; font-weight:700;" id="checkoutTitle">Upgrade Plan</h3>
+        <button class="btn-ghost" style="padding:4px 8px; font-size:18px;" onclick="closeModal('checkoutModal')">×</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:12px;">
+        Pay <strong class="mono" id="checkoutAmountText">₹149</strong> via FamApp or any UPI app to the active receiving ID below, then enter your 12-digit UTR to log verification.
+      </p>
+
+      <div style="background:var(--bg-paper); border:1px solid var(--border-hairline); border-radius:10px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; color:var(--ink-muted); font-weight:700;">Active Receiving UPI</div>
+          <div class="mono" style="font-weight:600; font-size:14px;" id="checkoutUpiDisplay">xinvoice@fam</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="copyActiveUpi()">Copy UPI</button>
+      </div>
+
+      <div class="qr-box">
+        <img id="checkoutQrImg" alt="UPI Payment QR" width="130" height="130" />
+      </div>
+
+      <div style="text-align:center; margin-bottom:14px;">
+        <a id="upiIntentLink" href="#" class="btn btn-primary btn-sm">Open FamApp / UPI App</a>
+      </div>
+
+      <div class="field">
+        <label>12-Digit UTR / Transaction Reference</label>
+        <input id="utrInput" type="text" placeholder="e.g. 634819204512" />
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:14px;">
+        <button class="btn btn-secondary btn-sm" onclick="previewPlanWithoutClaim()">Test UI Only</button>
+        <button class="btn btn-primary btn-sm" onclick="submitUtrClaim()">Submit UTR &amp; Activate</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'xinvoice_state_v1';
+
+    const NICHE_PRESETS = {
+      freelancer: {
+        docType: 'INVOICE',
+        senderName: 'Studio North',
+        senderContact: 'hello@studionorth.in · +91 98111 00000',
+        senderAddress: 'Sector 17, Chandigarh',
+        recipientLabel: 'Client Name',
+        recipientMetaLabel: 'Client Email / Phone',
+        billedToLabel: 'Billed To',
+        recipientName: 'Rohan Verma',
+        recipientMeta: 'rohan@vermaconsulting.in',
+        refLabel: 'Project / Deliverable',
+        reference: 'Brand Identity & Landing Page',
+        itemsHeader: 'Deliverables / Milestones',
+        descCol: 'Service / Deliverable',
+        qtyCol: 'Units',
+        rateCol: 'Rate (₹)',
+        notes: '50% advance on kickoff, balance within 7 days. UPI / bank transfer accepted.',
+        items: [
+          { desc: 'Visual Identity & Typography System', qty: 1, rate: 8500 },
+          { desc: 'Responsive Landing Page Build', qty: 1, rate: 6500 }
+        ]
+      },
+      shop: {
+        docType: 'TAX / RETAIL BILL',
+        senderName: 'Verma General & Provisions',
+        senderContact: '+91 98765 43210',
+        senderAddress: 'Main Market, Zirakpur, Punjab',
+        recipientLabel: 'Customer Name',
+        recipientMetaLabel: 'Customer Phone',
+        billedToLabel: 'Customer',
+        recipientName: 'Ananya Sharma',
+        recipientMeta: '+91 98140 11223',
+        refLabel: 'Counter / Order Note',
+        reference: 'Walk-in Counter Bill',
+        itemsHeader: 'Products / Items',
+        descCol: 'Item Name',
+        qtyCol: 'Qty',
+        rateCol: 'Price (₹)',
+        notes: 'Goods once sold can be exchanged within 3 days with bill.',
+        items: [
+          { desc: 'Basmati Rice (5 kg pack)', qty: 2, rate: 540 },
+          { desc: 'Cold-Pressed Groundnut Oil (1 L)', qty: 2, rate: 265 }
+        ]
+      },
+      tutor: {
+        docType: 'FEE RECEIPT / INVOICE',
+        senderName: 'Aarambh Concept Classes',
+        senderContact: 'aarambh.classes@example.com',
+        senderAddress: 'VIP Road, Zirakpur, Punjab',
+        recipientLabel: 'Student Name',
+        recipientMetaLabel: 'Parent Phone / Email',
+        billedToLabel: 'Student',
+        recipientName: 'Kabir Mehta',
+        recipientMeta: '+91 98550 77889',
+        refLabel: 'Batch / Billing Period',
+        reference: 'Class 10 Maths & Science · Dec 2026',
+        itemsHeader: 'Subjects / Fee Components',
+        descCol: 'Subject / Fee Head',
+        qtyCol: 'Months',
+        rateCol: 'Fee (₹)',
+        notes: 'Monthly tuition fee due by the 10th of each month.',
+        items: [
+          { desc: 'Mathematics Coaching', qty: 1, rate: 2200 },
+          { desc: 'Science Concept Sessions', qty: 1, rate: 1800 }
+        ]
+      }
+    };
+
+    function getDefaultState() {
+      const today = new Date().toISOString().slice(0, 10);
+      return {
+        currentPage: 'home',
+        currentNiche: 'freelancer',
+        activePlan: 'starter', // starter | pro | business
+        brandLogoDataUrl: '',
+        ownerLoggedIn: false,
+        ownerPin: '1234',
+        activeAccountId: 'acct-fam',
+        receivingAccounts: [
+          { id: 'acct-fam', label: 'FamApp Wallet', handle: 'xinvoice@fam' }
+        ],
+        paymentClaims: [],
+        savedBills: [],
+        drafts: {
+          freelancer: {
+            senderName: NICHE_PRESETS.freelancer.senderName,
+            senderContact: NICHE_PRESETS.freelancer.senderContact,
+            senderAddress: NICHE_PRESETS.freelancer.senderAddress,
+            recipientName: NICHE_PRESETS.freelancer.recipientName,
+            recipientMeta: NICHE_PRESETS.freelancer.recipientMeta,
+            invoiceNo: 'INV-1042',
+            invoiceDate: today,
+            reference: NICHE_PRESETS.freelancer.reference,
+            discount: 0,
+            taxRate: 0,
+            notes: NICHE_PRESETS.freelancer.notes,
+            items: NICHE_PRESETS.freelancer.items.map(x => ({ ...x }))
+          },
+          shop: {
+            senderName: NICHE_PRESETS.shop.senderName,
+            senderContact: NICHE_PRESETS.shop.senderContact,
+            senderAddress: NICHE_PRESETS.shop.senderAddress,
+            recipientName: NICHE_PRESETS.shop.recipientName,
+            recipientMeta: NICHE_PRESETS.shop.recipientMeta,
+            invoiceNo: 'BILL-208',
+            invoiceDate: today,
+            reference: NICHE_PRESETS.shop.reference,
+            discount: 50,
+            taxRate: 5,
+            notes: NICHE_PRESETS.shop.notes,
+            items: NICHE_PRESETS.shop.items.map(x => ({ ...x }))
+          },
+          tutor: {
+            senderName: NICHE_PRESETS.tutor.senderName,
+            senderContact: NICHE_PRESETS.tutor.senderContact,
+            senderAddress: NICHE_PRESETS.tutor.senderAddress,
+            recipientName: NICHE_PRESETS.tutor.recipientName,
+            recipientMeta: NICHE_PRESETS.tutor.recipientMeta,
+            invoiceNo: 'FEE-315',
+            invoiceDate: today,
+            reference: NICHE_PRESETS.tutor.reference,
+            discount: 0,
+            taxRate: 0,
+            notes: NICHE_PRESETS.tutor.notes,
+            items: NICHE_PRESETS.tutor.items.map(x => ({ ...x }))
+          }
+        },
+        checkoutTarget: { plan: 'pro', amount: 149, label: 'Pro Creator' }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors if large image uploaded
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function formatINR(num) {
+      const n = Number(num) || 0;
+      return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function navigateTo(pageId) {
+      if (pageId === 'admin' && !state.ownerLoggedIn) {
+        openModal('ownerLoginModal');
+        return;
+      }
+      state.currentPage = pageId;
+      persistState();
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      document.querySelectorAll('.bottom-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bnav === pageId);
+      });
+
+      if (pageId === 'history') renderSavedBills();
+      if (pageId === 'admin') renderAdminConsole();
+      updateHomeSnapshot();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStudioWithNiche(niche) {
+      switchNiche(niche);
+      navigateTo('studio');
+    }
+
+    function switchNiche(niche) {
+      if (!NICHE_PRESETS[niche]) return;
+      state.currentNiche = niche;
+      persistState();
+
+      document.querySelectorAll('.niche-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.niche === niche);
+      });
+
+      populateFormFromDraft();
+      renderPreview();
+    }
+
+    function getDraft() {
+      return state.drafts[state.currentNiche];
+    }
+
+    function populateFormFromDraft() {
+      const preset = NICHE_PRESETS[state.currentNiche];
+      const d = getDraft();
+
+      document.getElementById('secRecipientTitle').textContent = preset.recipientLabel + ' & Bill Info';
+      document.getElementById('lblRecipientName').textContent = preset.recipientLabel;
+      document.getElementById('lblRecipientMeta').textContent = preset.recipientMetaLabel;
+      document.getElementById('lblReference').textContent = preset.refLabel;
+      document.getElementById('secItemsTitle').textContent = preset.itemsHeader;
+
+      document.getElementById('inpSenderName').value = d.senderName || '';
+      document.getElementById('inpSenderContact').value = d.senderContact || '';
+      document.getElementById('inpSenderAddress').value = d.senderAddress || '';
+      document.getElementById('inpRecipientName').value = d.recipientName || '';
+      document.getElementById('inpRecipientMeta').value = d.recipientMeta || '';
+      document.getElementById('inpInvoiceNo').value = d.invoiceNo || '';
+      document.getElementById('inpInvoiceDate').value = d.invoiceDate || '';
+      document.getElementById('inpReference').value = d.reference || '';
+      document.getElementById('inpDiscount').value = d.discount ?? 0;
+      document.getElementById('inpTaxRate').value = d.taxRate ?? 0;
+      document.getElementById('inpNotes').value = d.notes || '';
+
+      renderItemEditorRows();
+    }
+
+    function renderItemEditorRows() {
+      const d = getDraft();
+      const preset = NICHE_PRESETS[state.currentNiche];
+      const list = document.getElementById('itemsEditorList');
+      list.innerHTML = '';
+
+      d.items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="item-row-top">
+            <span style="font-size:11.5px; font-weight:700; color:var(--ink-secondary);">${preset.descCol} #${idx + 1}</span>
+            ${d.items.length > 1 ? `<button type="button" class="btn-ghost" style="font-size:12px; padding:2px 6px; color:var(--accent-terracotta);" onclick="removeLineItem(${idx})">Remove</button>` : ''}
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <input type="text" value="${escapeAttr(item.desc)}" placeholder="Description" oninput="updateItemField(${idx}, 'desc', this.value)" />
+          </div>
+          <div class="item-nums">
+            <div class="field" style="margin-bottom:0;">
+              <label>${preset.qtyCol}</label>
+              <input type="number" min="0" step="1" value="${item.qty}" oninput="updateItemField(${idx}, 'qty', Number(this.value))" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>${preset.rateCol}</label>
+              <input type="number" min="0" step="1" value="${item.rate}" oninput="updateItemField(${idx}, 'rate', Number(this.value))" />
+            </div>
+            <div class="mono" style="font-size:13px; font-weight:600; padding-bottom:9px;">
+              ${formatINR((Number(item.qty) || 0) * (Number(item.rate) || 0))}
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function addLineItem() {
+      const d = getDraft();
+      d.items.push({ desc: 'Additional Line Item', qty: 1, rate: 500 });
+      persistState();
+      renderItemEditorRows();
+      renderPreview();
+    }
+
+    function removeLineItem(idx) {
+      const d = getDraft();
+      if (d.items.length <= 1) return;
+      d.items.splice(idx, 1);
+      persistState();
+      renderItemEditorRows();
+      renderPreview();
+    }
+
+    function updateItemField(idx, key, val) {
+      const d = getDraft();
+      if (!d.items[idx]) return;
+      d.items[idx][key] = val;
+      persistState();
+      renderPreview();
+    }
+
+    function syncFromForm() {
+      const d = getDraft();
+      d.senderName = document.getElementById('inpSenderName').value;
+      d.senderContact = document.getElementById('inpSenderContact').value;
+      d.senderAddress = document.getElementById('inpSenderAddress').value;
+      d.recipientName = document.getElementById('inpRecipientName').value;
+      d.recipientMeta = document.getElementById('inpRecipientMeta').value;
+      d.invoiceNo = document.getElementById('inpInvoiceNo').value;
+      d.invoiceDate = document.getElementById('inpInvoiceDate').value;
+      d.reference = document.getElementById('inpReference').value;
+      d.discount = Number(document.getElementById('inpDiscount').value) || 0;
+      d.taxRate = Number(document.getElementById('inpTaxRate').value) || 0;
+      d.notes = document.getElementById('inpNotes').value;
+      persistState();
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const preset = NICHE_PRESETS[state.currentNiche];
+      const d = getDraft();
+
+      document.getElementById('prevDocType').textContent = preset.docType;
+      document.getElementById('prevSenderName').textContent = d.senderName || 'Your Name';
+      document.getElementById('prevSenderContact').textContent = d.senderContact || '';
+      document.getElementById('prevSenderAddress').textContent = d.senderAddress || '';
+
+      document.getElementById('prevBilledToLabel').textContent = preset.billedToLabel;
+      document.getElementById('prevRecipientName').textContent = d.recipientName || 'Recipient';
+      document.getElementById('prevRecipientMeta').textContent = d.recipientMeta || '';
+
+      document.getElementById('prevInvoiceNo').textContent = d.invoiceNo || 'INV-001';
+      document.getElementById('prevInvoiceDate').textContent = d.invoiceDate || '';
+      document.getElementById('prevRefLabel').textContent = preset.refLabel;
+      document.getElementById('prevReference').textContent = d.reference || '';
+
+      document.getElementById('thDesc').textContent = preset.descCol;
+      document.getElementById('thQty').textContent = preset.qtyCol;
+      document.getElementById('thRate').textContent = preset.rateCol;
+
+      const tbody = document.getElementById('prevItemsBody');
+      tbody.innerHTML = '';
+      let subtotal = 0;
+
+      d.items.forEach(item => {
+        const qty = Number(item.qty) || 0;
+        const rate = Number(item.rate) || 0;
+        const amt = qty * rate;
+        subtotal += amt;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeAttr(item.desc || 'Item')}</td>
+          <td class="num mono">${qty}</td>
+          <td class="num mono">${formatINR(rate)}</td>
+          <td class="num mono">${formatINR(amt)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const discount = Math.max(0, Number(d.discount) || 0);
+      const taxable = Math.max(0, subtotal - discount);
+      const taxRate = Math.max(0, Number(d.taxRate) || 0);
+      const taxAmt = (taxable * taxRate) / 100;
+      const grandTotal = taxable + taxAmt;
+
+      document.getElementById('prevSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('prevDiscount').textContent = '-' + formatINR(discount);
+      document.getElementById('prevTaxLabel').textContent = `Tax (${taxRate}%)`;
+      document.getElementById('prevTaxAmount').textContent = formatINR(taxAmt);
+      document.getElementById('prevGrandTotal').textContent = formatINR(grandTotal);
+      document.getElementById('prevNotes').textContent = d.notes || '';
+
+      // Logo only shown on Business Studio tier
+      const logoEl = document.getElementById('prevLogo');
+      if (state.activePlan === 'business' && state.brandLogoDataUrl) {
+        logoEl.src = state.brandLogoDataUrl;
+        logoEl.classList.add('visible');
+      } else {
+        logoEl.classList.remove('visible');
+      }
+
+      // Watermark shown only on Starter tier
+      const wm = document.getElementById('freeWatermarkBar');
+      wm.style.display = state.activePlan === 'starter' ? 'flex' : 'none';
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (state.activePlan !== 'business') {
+        showToast('Brand logo unlocks on Business Studio (or test via Pricing).');
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.brandLogoDataUrl = e.target.result;
+        persistState();
+        renderPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setMobileStudioPane(pane) {
+      const editor = document.getElementById('editorPane');
+      const preview = document.getElementById('previewPane');
+      const editBtn = document.getElementById('mobileEditBtn');
+      const prevBtn = document.getElementById('mobilePreviewBtn');
+
+      if (pane === 'preview') {
+        editor.classList.add('hidden-mobile');
+        preview.classList.remove('hidden-mobile');
+        prevBtn.className = 'btn btn-primary btn-sm';
+        editBtn.className = 'btn btn-secondary btn-sm';
+      } else {
+        preview.classList.add('hidden-mobile');
+        editor.classList.remove('hidden-mobile');
+        editBtn.className = 'btn btn-primary btn-sm';
+        prevBtn.className = 'btn btn-secondary btn-sm';
+      }
+    }
+
+    function saveCurrentInvoice() {
+      const d = getDraft();
+      let subtotal = 0;
+      d.items.forEach(i => subtotal += (Number(i.qty) || 0) * (Number(i.rate) || 0));
+      const taxable = Math.max(0, subtotal - (Number(d.discount) || 0));
+      const total = taxable + (taxable * (Number(d.taxRate) || 0)) / 100;
+
+      const record = {
+        id: 'bill-' + Date.now(),
+        niche: state.currentNiche,
+        invoiceNo: d.invoiceNo || 'INV-001',
+        recipientName: d.recipientName || 'Customer',
+        date: d.invoiceDate || new Date().toISOString().slice(0, 10),
+        total: total,
+        snapshot: JSON.parse(JSON.stringify(d))
+      };
+
+      state.savedBills.unshift(record);
+      persistState();
+      updateHomeSnapshot();
+      showToast('Bill saved to Saved Bills.');
+    }
+
+    function renderSavedBills() {
+      const box = document.getElementById('savedBillsContainer');
+      if (!state.savedBills.length) {
+        box.innerHTML = `<p style="color:var(--ink-secondary); font-size:14px;">No saved bills yet. Create a bill in Invoice Studio and click <strong>Save Bill</strong>.</p>`;
+        return;
+      }
+
+      box.innerHTML = state.savedBills.map(b => `
+        <div class="account-item">
+          <div>
+            <div style="font-weight:700;" class="mono">${escapeAttr(b.invoiceNo)} · ${escapeAttr(b.recipientName)}</div>
+            <div style="font-size:12.5px; color:var(--ink-secondary);">${b.niche.toUpperCase()} · ${b.date} · <strong class="mono">${formatINR(b.total)}</strong></div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="loadSavedBill('${b.id}')">Open</button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--accent-terracotta);" onclick="deleteSavedBill('${b.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadSavedBill(id) {
+      const rec = state.savedBills.find(x => x.id === id);
+      if (!rec) return;
+      state.currentNiche = rec.niche;
+      state.drafts[rec.niche] = JSON.parse(JSON.stringify(rec.snapshot));
+      persistState();
+      populateFormFromDraft();
+      renderPreview();
+      navigateTo('studio');
+      showToast('Loaded ' + rec.invoiceNo);
+    }
+
+    function deleteSavedBill(id) {
+      state.savedBills = state.savedBills.filter(x => x.id !== id);
+      persistState();
+      renderSavedBills();
+      updateHomeSnapshot();
+      showToast('Bill deleted.');
+    }
+
+    /* Plan & Checkout */
+    function applySandboxPlan(plan) {
+      state.activePlan = plan;
+      persistState();
+      updatePlanBadgeUI();
+      renderPreview();
+      updateHomeSnapshot();
+      showToast('Active tier set to ' + plan.toUpperCase());
+    }
+
+    function updatePlanBadgeUI() {
+      const pill = document.getElementById('headerPlanPill');
+      const homeLbl = document.getElementById('homePlanLabel');
+      pill.className = 'plan-pill';
+      if (state.activePlan === 'pro') {
+        pill.textContent = 'Pro Creator · ₹149';
+        pill.classList.add('pro');
+        if (homeLbl) homeLbl.textContent = 'Pro Creator (₹149/mo)';
+      } else if (state.activePlan === 'business') {
+        pill.textContent = 'Business Studio · ₹399';
+        pill.classList.add('business');
+        if (homeLbl) homeLbl.textContent = 'Business Studio (₹399/mo)';
+      } else {
+        pill.textContent = 'Starter · ₹0';
+        if (homeLbl) homeLbl.textContent = 'Starter (Free)';
+      }
+    }
+
+    function getActiveReceivingAccount() {
+      return state.receivingAccounts.find(a => a.id === state.activeAccountId) || state.receivingAccounts[0] || { label: 'Default', handle: 'xinvoice@fam' };
+    }
+
+    function openCheckoutModal(plan, amount, label) {
+      state.checkoutTarget = { plan, amount, label };
+      persistState();
+
+      const acct = getActiveReceivingAccount();
+      document.getElementById('checkoutTitle').textContent = `${label} — ₹${amount}/mo`;
+      document.getElementById('checkoutAmountText').textContent = `₹${amount}`;
+      document.getElementById('checkoutUpiDisplay').textContent = acct.handle;
+
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(acct.handle)}&pn=${encodeURIComponent('Xinvoice')}&am=${amount}&cu=INR`;
+      document.getElementById('upiIntentLink').href = upiUrl;
+      document.getElementById('checkoutQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById('utrInput').value = '';
+
+      openModal('checkoutModal');
+    }
+
+    function copyActiveUpi() {
+      const acct = getActiveReceivingAccount();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(acct.handle).catch(() => {});
+      }
+      showToast('Copied ' + acct.handle);
+    }
+
+    function previewPlanWithoutClaim() {
+      const t = state.checkoutTarget;
+      applySandboxPlan(t.plan);
+      closeModal('checkoutModal');
+    }
+
+    function submitUtrClaim() {
+      const utr = document.getElementById('utrInput').value.trim();
+      if (utr.length < 6) {
+        showToast('Enter a valid UTR / reference number.');
+        return;
+      }
+      const t = state.checkoutTarget;
+      const acct = getActiveReceivingAccount();
+
+      state.paymentClaims.unshift({
+        id: 'clm-' + Date.now(),
+        plan: t.plan,
+        planLabel: t.label,
+        amount: t.amount,
+        utr: utr,
+        toHandle: acct.handle,
+        status: 'pending',
+        createdAt: new Date().toLocaleString()
+      });
+      state.activePlan = t.plan;
+      persistState();
+
+      updatePlanBadgeUI();
+      renderPreview();
+      updateHomeSnapshot();
+      closeModal('checkoutModal');
+      showToast('UTR logged. Tier unlocked for preview; verify in Owner Analytics.');
+    }
+
+    /* Owner Auth & Admin Console */
+    function handleOwnerAuthClick() {
+      if (state.ownerLoggedIn) {
+        navigateTo('admin');
+      } else {
+        document.getElementById('ownerPinInput').value = '';
+        openModal('ownerLoginModal');
+      }
+    }
+
+    function submitOwnerPin() {
+      const pin = document.getElementById('ownerPinInput').value.trim();
+      if (pin === state.ownerPin) {
+        state.ownerLoggedIn = true;
+        persistState();
+        closeModal('ownerLoginModal');
+        syncOwnerNavVisibility();
+        navigateTo('admin');
+        showToast('Owner Console unlocked.');
+      } else {
+        showToast('Incorrect Owner PIN.');
+      }
+    }
+
+    function logoutOwner() {
+      state.ownerLoggedIn = false;
+      persistState();
+      syncOwnerNavVisibility();
+      navigateTo('home');
+      showToast('Owner Console locked.');
+    }
+
+    function syncOwnerNavVisibility() {
+      document.getElementById('desktopAdminNav').style.display = state.ownerLoggedIn ? 'inline-flex' : 'none';
+      document.getElementById('mobileAdminNav').style.display = state.ownerLoggedIn ? 'flex' : 'none';
+      document.getElementById('bottomNav').classList.toggle('has-admin', state.ownerLoggedIn);
+      document.getElementById('ownerAuthBtn').textContent = state.ownerLoggedIn ? 'Analytics' : 'Owner Login';
+    }
+
+    function renderAdminConsole() {
+      const approvedTotal = state.paymentClaims
+        .filter(c => c.status === 'approved')
+        .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+      const pendingCount = state.paymentClaims.filter(c => c.status === 'pending').length;
+      const acct = getActiveReceivingAccount();
+
+      document.getElementById('kpiApprovedRev').textContent = '₹' + approvedTotal.toLocaleString('en-IN');
+      document.getElementById('kpiPendingCount').textContent = pendingCount;
+      document.getElementById('kpiSavedBills').textContent = state.savedBills.length;
+      document.getElementById('kpiActiveUpi').textContent = acct.handle;
+
+      const acctList = document.getElementById('receivingAccountsList');
+      acctList.innerHTML = state.receivingAccounts.map(a => {
+        const isActive = a.id === state.activeAccountId;
+        return `
+          <div class="account-item ${isActive ? 'active-acct' : ''}">
+            <div>
+              <div style="font-weight:700;">${escapeAttr(a.label)} ${isActive ? '<span class="badge-active">ACTIVE</span>' : ''}</div>
+              <div class="mono" style="font-size:12.5px; color:var(--ink-secondary);">${escapeAttr(a.handle)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${!isActive ? `<button class="btn btn-primary btn-sm" onclick="setActiveReceivingAccount('${a.id}')">Set Active</button>` : ''}
+              ${state.receivingAccounts.length > 1 && !isActive ? `<button class="btn btn-ghost btn-sm" style="color:var(--accent-terracotta);" onclick="removeReceivingAccount('${a.id}')">Remove</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const claimsList = document.getElementById('paymentClaimsList');
+      if (!state.paymentClaims.length) {
+        claimsList.innerHTML = `<p style="font-size:13.5px; color:var(--ink-secondary);">No UTR payment claims recorded yet.</p>`;
+      } else {
+        claimsList.innerHTML = state.paymentClaims.map(c => `
+          <div class="account-item">
+            <div>
+              <div style="font-weight:700;" class="mono">₹${c.amount} · ${escapeAttr(c.planLabel)} · UTR: ${escapeAttr(c.utr)}</div>
+              <div style="font-size:12px; color:var(--ink-secondary);">To: ${escapeAttr(c.toHandle)} · Status: <strong>${c.status.toUpperCase()}</strong></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${c.status !== 'approved' ? `<button class="btn btn-primary btn-sm" onclick="updateClaimStatus('${c.id}', 'approved')">Approve</button>` : ''}
+              ${c.status !== 'rejected' ? `<button class="btn btn-secondary btn-sm" onclick="updateClaimStatus('${c.id}', 'rejected')">Reject</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function addReceivingAccount(e) {
+      e.preventDefault();
+      const label = document.getElementById('newAcctLabel').value.trim();
+      const handle = document.getElementById('newAcctUpi').value.trim();
+      if (!label || !handle) return;
+
+      const id = 'acct-' + Date.now();
+      state.receivingAccounts.push({ id, label, handle });
+      state.activeAccountId = id;
+      persistState();
+
+      document.getElementById('newAcctLabel').value = '';
+      document.getElementById('newAcctUpi').value = '';
+      renderAdminConsole();
+      showToast('Added and set ' + handle + ' as active receiving account.');
+    }
+
+    function setActiveReceivingAccount(id) {
+      state.activeAccountId = id;
+      persistState();
+      renderAdminConsole();
+      showToast('Active receiving account updated.');
+    }
+
+    function removeReceivingAccount(id) {
+      if (state.receivingAccounts.length <= 1) return;
+      state.receivingAccounts = state.receivingAccounts.filter(a => a.id !== id);
+      if (state.activeAccountId === id) {
+        state.activeAccountId = state.receivingAccounts[0].id;
+      }
+      persistState();
+      renderAdminConsole();
+      showToast('Account removed.');
+    }
+
+    function updateClaimStatus(id, status) {
+      const claim = state.paymentClaims.find(c => c.id === id);
+      if (!claim) return;
+      claim.status = status;
+      persistState();
+      renderAdminConsole();
+      showToast('Marked claim as ' + status + '.');
+    }
+
+    function simulateIncomingClaim() {
+      const acct = getActiveReceivingAccount();
+      const randomUtr = String(Math.floor(100000000000 + Math.random() * 900000000000));
+      state.paymentClaims.unshift({
+        id: 'clm-' + Date.now(),
+        plan: 'pro',
+        planLabel: 'Pro Creator',
+        amount: 149,
+        utr: randomUtr,
+        toHandle: acct.handle,
+        status: 'pending',
+        createdAt: new Date().toLocaleString()
+      });
+      persistState();
+      renderAdminConsole();
+      showToast('Added simulated UTR claim.');
+    }
+
+    function updateOwnerPin() {
+      const nextPin = document.getElementById('newOwnerPinInput').value.trim();
+      if (nextPin.length < 4) {
+        showToast('PIN must be at least 4 characters.');
+        return;
+      }
+      state.ownerPin = nextPin;
+      document.getElementById('newOwnerPinInput').value = '';
+      persistState();
+      showToast('Owner PIN updated.');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function updateHomeSnapshot() {
+      const sc = document.getElementById('homeSavedCount');
+      if (sc) sc.textContent = state.savedBills.length;
+    }
+
+    // Initial boot
+    syncOwnerNavVisibility();
+    updatePlanBadgeUI();
+    updateHomeSnapshot();
+    switchNiche(state.currentNiche);
+    if (state.currentPage === 'admin' && !state.ownerLoggedIn) {
+      state.currentPage = 'home';
+    }
+    navigateTo(state.currentPage);
+  </script>
+</body>
+</html>
